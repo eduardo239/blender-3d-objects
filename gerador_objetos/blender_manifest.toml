@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+id = "gerador_objetos"
+version = "1.4.0"
+name = "Gerador de Objetos"
+tagline = "Cria louças, talheres, móveis e decoração ajustáveis"
+maintainer = "Oi"
+type = "add-on"
+
+tags = ["Add Mesh", "Object"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]

@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Pacotes gerados para instalar no Blender
+*.zip
+
+# Copias de seguranca do Blender
+*.blend1
+*.blend2
