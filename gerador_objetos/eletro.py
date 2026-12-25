@@ -3,13 +3,78 @@
 
 Todos têm a frente virada para -Y e o fundo em y = 0, como o gabinete de cozinha."""
 
-from bpy.props import BoolProperty, IntProperty
+from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from .base import ObjetoBase, criar_material, prop_cor
 from .geometria import caixa, juntar
 from .rotacao import girar
 
 CORPO, PRETO, VIDRO, METAL, LUZ = range(5)
+
+
+def criar_inox(nome, cor, vertical=False):
+    """Inox escovado feito só com nós, sem imagem, com riscos horizontais ou verticais."""
+    material = criar_material(nome, cor, metalico=1.0, rugosidade=0.32)
+    nos, ligar = material.node_tree.nodes, material.node_tree.links.new
+    principal = next(no for no in nos if no.type == 'BSDF_PRINCIPLED')
+    x, y = principal.location
+
+    def novo(tipo, dx, dy, operacao=None):
+        no = nos.new(tipo)
+        no.location = (x + dx, y + dy)
+        if operacao:
+            no.operation = operacao
+        return no
+
+    # Os riscos são um ruído esticado: varia pouco ao longo do risco e muito de um risco
+    # para outro. Nas faces deitadas (tampos) eles acompanham X.
+    longo, fino = 4.0, 700.0
+    em_pe = (fino, fino, longo) if vertical else (longo, longo, fino)
+    deitada = (longo, fino, longo)
+    coordenadas = novo('ShaderNodeTexCoord', -1700, 0)
+    normal = novo('ShaderNodeSeparateXYZ', -1500, -250)
+    modulo = novo('ShaderNodeMath', -1300, -250, 'ABSOLUTE')
+    virada = novo('ShaderNodeMath', -1100, -250, 'GREATER_THAN')
+    virada.inputs[1].default_value = 0.9
+    troca = novo('ShaderNodeVectorMath', -900, -250, 'SCALE')
+    troca.inputs[0].default_value = [b - a for a, b in zip(em_pe, deitada)]
+    escala = novo('ShaderNodeVectorMath', -700, -250, 'ADD')
+    escala.inputs[1].default_value = em_pe
+    esticar = novo('ShaderNodeVectorMath', -700, 0, 'MULTIPLY')
+    ruido = novo('ShaderNodeTexNoise', -500, 0)
+    ruido.inputs["Scale"].default_value = 1.0
+    ruido.inputs["Detail"].default_value = 3.0
+    ligar(coordenadas.outputs["Normal"], normal.inputs[0])
+    ligar(normal.outputs["Z"], modulo.inputs[0])
+    ligar(modulo.outputs[0], virada.inputs[0])
+    ligar(virada.outputs[0], troca.inputs["Scale"])
+    ligar(troca.outputs["Vector"], escala.inputs[0])
+    ligar(coordenadas.outputs["Object"], esticar.inputs[0])
+    ligar(escala.outputs["Vector"], esticar.inputs[1])
+    ligar(esticar.outputs["Vector"], ruido.inputs["Vector"])
+
+    cores = novo('ShaderNodeValToRGB', -300, 200)
+    for ponto, posicao, brilho in zip(cores.color_ramp.elements, (0.3, 0.7), (0.9, 1.05)):
+        ponto.position = posicao
+        ponto.color = (*(min(c * brilho, 1.0) for c in cor[:3]), 1.0)
+    ligar(ruido.outputs[0], cores.inputs[0])
+    ligar(cores.outputs["Color"], principal.inputs["Base Color"])
+
+    rugosidade = novo('ShaderNodeMapRange', -300, -100)
+    for entrada, valor in (("From Min", 0.3), ("From Max", 0.7),
+                           ("To Min", 0.28), ("To Max", 0.37)):
+        rugosidade.inputs[entrada].default_value = valor
+    ligar(ruido.outputs[0], rugosidade.inputs["Value"])
+    ligar(rugosidade.outputs[0], principal.inputs["Roughness"])
+
+    # O reflexo se espalha atravessado aos riscos (só no Cycles; o EEVEE ignora).
+    tangente = novo('ShaderNodeTangent', -300, -400)
+    tangente.direction_type = 'RADIAL'
+    tangente.axis = 'Z'
+    ligar(tangente.outputs[0], principal.inputs["Tangent"])
+    principal.inputs["Anisotropic"].default_value = 0.5
+    principal.inputs["Anisotropic Rotation"].default_value = 0.0 if vertical else 0.25
+    return material
 
 
 class Montagem:
@@ -61,12 +126,26 @@ class Eletrodomestico(ObjetoBase):
     inox: BoolProperty(
         name="Acabamento metálico", description="Desligado, fica com pintura esmaltada",
         default=True)
+    escovado: EnumProperty(
+        name="Escovado", description="Direção dos riscos do inox",
+        items=(('HORIZONTAL', "Horizontal", "Riscos deitados"),
+               ('VERTICAL', "Vertical", "Riscos em pé"),
+               ('LISO', "Liso", "Metal sem riscos")))
     cor: prop_cor((0.5, 0.51, 0.52, 1.0))
+
+    @property
+    def acabamento(self):
+        return (*(("escovado",) if self.inox else ()), "suavizacao", "cor")
+
+    def criar_corpo(self):
+        if self.inox and self.escovado != 'LISO':
+            return criar_inox("Inox escovado", self.cor, self.escovado == 'VERTICAL')
+        return criar_material("Corpo", self.cor, metalico=1.0 if self.inox else 0.0,
+                              rugosidade=0.32 if self.inox else 0.25)
 
     def materiais(self):
         return [
-            criar_material("Corpo", self.cor, metalico=1.0 if self.inox else 0.0,
-                           rugosidade=0.32 if self.inox else 0.25),
+            self.criar_corpo(),
             criar_material("Preto", (0.02, 0.02, 0.022, 1.0), rugosidade=0.45),
             criar_material("Vidro escuro", (0.008, 0.008, 0.01, 1.0), rugosidade=0.04),
             criar_material("Metal", (0.62, 0.62, 0.62, 1.0), metalico=1.0, rugosidade=0.22),
