@@ -4,6 +4,7 @@
 import bpy
 
 from .objetos import CATEGORIAS, CLASSES
+from .texturas import GeradorPreferences
 
 
 class VIEW3D_MT_objetos_prontos(bpy.types.Menu):
@@ -35,7 +36,8 @@ class VIEW3D_PT_objetos_prontos(bpy.types.Panel):
                 coluna.operator(classe.bl_idname, icon=classe.icone)
 
 
-REGISTRAR = (*CLASSES, VIEW3D_MT_objetos_prontos, VIEW3D_PT_objetos_prontos)
+REGISTRAR = (GeradorPreferences, *CLASSES, VIEW3D_MT_objetos_prontos,
+             VIEW3D_PT_objetos_prontos)
 
 
 def menu_adicionar(self, context):

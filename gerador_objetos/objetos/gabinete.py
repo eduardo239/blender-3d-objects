@@ -6,6 +6,7 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from ..base import ObjetoBase, criar_material, medida, prop_cor
 from ..geometria import anel_retangular, caixa, cano, juntar, ligar_aneis, placa
+from ..texturas import PEDRAS, prop_textura
 
 FRENTE, CAIXA, TAMPO, METAL, RODAPE = range(5)
 
@@ -243,6 +244,7 @@ class MESH_OT_objetos_gabinete(ObjetoBase, bpy.types.Operator):
     bl_label = "Gabinete de cozinha"
 
     icone = 'MOD_ARRAY'
+    veios = 'XXXXX'
 
     formato: EnumProperty(name="Formato", items=(
         ('RETO', "Reto", "Uma parede"),
@@ -276,6 +278,7 @@ class MESH_OT_objetos_gabinete(ObjetoBase, bpy.types.Operator):
     suavizacao: IntProperty(
         name="Suavização", description="Níveis do modificador Subdivision Surface",
         default=1, min=0, max=3)
+    tampo: prop_textura("Tampo", PEDRAS)
     cor_tampo: prop_cor((0.72, 0.7, 0.66, 1.0), "Cor do tampo")
     cor: prop_cor((0.16, 0.25, 0.22, 1.0), "Cor das portas")
 
@@ -287,13 +290,16 @@ class MESH_OT_objetos_gabinete(ObjetoBase, bpy.types.Operator):
             medidas += ["espelhar", "lado_dir" if self.espelhar else "lado_esq"]
         elif self.formato == 'U':
             medidas += ["lado_esq", "lado_dir"]
+        frentes = ["frentes", "moldura", "pia", "tampo"]
+        if self.tampo == 'COR':
+            frentes.append("cor_tampo")
         aereo = ["aereo"]
         if self.aereo:
             aereo += ["aereo_vao", "aereo_alt", "aereo_prof"]
         return (
             ("Formato", medidas),
             ("Módulos", ("modulo", "altura", "profundidade", "tampo_esp", "rodape")),
-            ("Frentes", ("frentes", "moldura", "pia", "cor_tampo")),
+            ("Frentes e tampo", frentes),
             ("Aéreos", aereo),
         )
 
@@ -308,7 +314,8 @@ class MESH_OT_objetos_gabinete(ObjetoBase, bpy.types.Operator):
         return [
             criar_material("Portas", self.cor, rugosidade=0.45),
             criar_material("Caixa dos armários", (0.7, 0.68, 0.64, 1.0), rugosidade=0.6),
-            criar_material("Tampo", self.cor_tampo, rugosidade=0.2),
+            self.texturizar(criar_material("Tampo", self.cor_tampo, rugosidade=0.2),
+                            self.tampo, 0.35, 0.25),
             criar_material("Inox", (0.6, 0.6, 0.6, 1.0), metalico=1.0, rugosidade=0.25),
             criar_material("Rodapé", (0.04, 0.04, 0.04, 1.0), rugosidade=0.6),
         ]

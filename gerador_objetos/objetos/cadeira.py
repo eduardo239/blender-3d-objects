@@ -2,7 +2,7 @@
 import bpy
 from bpy.props import FloatProperty, IntProperty
 
-from ..base import ObjetoBase, criar_madeira, criar_material, medida, prop_cor
+from ..base import ObjetoDeMadeira, criar_material, medida, prop_cor
 from ..geometria import caixa, juntar
 
 MADEIRA_X, MADEIRA_Y, MADEIRA_Z, ESTOFADO = range(4)
@@ -66,11 +66,12 @@ def criar_geometria(largura, profundidade, assento_alt, encosto_alt, perna, esto
     return juntar(partes)
 
 
-class MESH_OT_objetos_cadeira(ObjetoBase, bpy.types.Operator):
+class MESH_OT_objetos_cadeira(ObjetoDeMadeira, bpy.types.Operator):
     """Adiciona uma cadeira na posição do cursor 3D"""
     bl_idname = "mesh.objetos_cadeira"
     bl_label = "Cadeira"
 
+    veios = 'XYZX'
     grupos = (
         ("Assento", ("largura", "profundidade", "assento_alt", "estofado", "cor_estofado")),
         ("Encosto", ("encosto_alt", "travessas", "inclinacao")),
@@ -97,5 +98,5 @@ class MESH_OT_objetos_cadeira(ObjetoBase, bpy.types.Operator):
             self.estofado, self.travessas, self.inclinacao)
 
     def materiais(self):
-        return [*(criar_madeira("Madeira", self.cor, veio) for veio in 'XYZ'),
+        return [*self.materiais_de_madeira(),
                 criar_material("Estofado", self.cor_estofado, rugosidade=0.9)]

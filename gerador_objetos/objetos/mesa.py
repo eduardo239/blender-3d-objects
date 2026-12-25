@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import bpy
 
-from ..base import ObjetoBase, criar_madeira, medida, prop_cor
+from ..base import ObjetoDeMadeira, medida, prop_cor
 from ..geometria import caixa, juntar
 
 # Os veios seguem o comprimento de cada peça.
@@ -51,11 +51,12 @@ def criar_geometria(comprimento, largura, altura, tampo_esp, perna, recuo, saia)
     return juntar(partes)
 
 
-class MESH_OT_objetos_mesa(ObjetoBase, bpy.types.Operator):
+class MESH_OT_objetos_mesa(ObjetoDeMadeira, bpy.types.Operator):
     """Adiciona uma mesa de jantar na posição do cursor 3D"""
     bl_idname = "mesh.objetos_mesa"
     bl_label = "Mesa de jantar"
 
+    veios = 'XYZ'
     grupos = (
         ("Mesa", ("comprimento", "largura", "altura", "tampo_esp")),
         ("Pernas", ("perna", "recuo", "saia")),
@@ -77,4 +78,4 @@ class MESH_OT_objetos_mesa(ObjetoBase, bpy.types.Operator):
             self.recuo, self.saia)
 
     def materiais(self):
-        return [criar_madeira("Madeira", self.cor, veio) for veio in 'XYZ']
+        return self.materiais_de_madeira()

@@ -5,6 +5,8 @@ import bpy
 from bpy.props import FloatProperty, FloatVectorProperty, IntProperty
 from bpy_extras.object_utils import AddObjectHelper, object_data_add
 
+from . import texturas
+
 
 def medida(nome, padrao, minimo, sugerido, descricao=""):
     """Propriedade de comprimento, em metros."""
@@ -78,6 +80,8 @@ class ObjetoBase(AddObjectHelper):
     metalico = 0.0
     rugosidade = 0.2
     transmissao = 0.0  # 1 para vidro
+    acabamento = ("suavizacao", "cor")  # última parte do painel
+    veios = None  # eixo do veio de cada material, nos objetos que usam texturas
 
     suavizacao: IntProperty(
         name="Suavização", description="Níveis do modificador Subdivision Surface",
@@ -93,6 +97,16 @@ class ObjetoBase(AddObjectHelper):
     def materiais(self):
         return [criar_material(self.bl_label, self.cor, self.metalico, self.rugosidade,
                                self.transmissao)]
+
+    def texturizar(self, material, nome, brilho=1.0, relevo=1.0):
+        """Aplica uma textura da pasta de texturas; sem ela, o material fica como está."""
+        if nome != 'COR' and not texturas.aplicar(material, nome, brilho, relevo):
+            self.avisar_sem_textura(nome)
+        return material
+
+    def avisar_sem_textura(self, nome):
+        self.report({'INFO'}, f"Textura {nome} não encontrada em "
+                              f"{texturas.pasta_de_texturas() or 'nenhuma pasta'}; usei só a cor")
 
     def completar(self, context, objeto):
         """Passo opcional depois de criar o objeto, como acrescentar luzes."""
@@ -113,6 +127,8 @@ class ObjetoBase(AddObjectHelper):
         if indices:
             malha.polygons.foreach_set("material_index", indices[0])
         malha.update()
+        if self.veios:
+            texturas.criar_uv(malha, self.veios)
 
         objeto = object_data_add(context, malha, operator=self)
         if self.suavizacao:
@@ -127,10 +143,29 @@ class ObjetoBase(AddObjectHelper):
         layout.use_property_split = True
         for titulo, nomes in (
             *self.grupos,
-            ("Acabamento", ("suavizacao", "cor")),
+            ("Acabamento", self.acabamento),
             ("Posição", ("align", "location", "rotation")),
         ):
             coluna = layout.column(align=True)
             coluna.label(text=titulo)
             for nome in nomes:
                 coluna.prop(self, nome)
+
+
+class ObjetoDeMadeira(ObjetoBase):
+    """Base dos móveis de madeira, com textura ou só cor."""
+    madeira: texturas.prop_textura("Madeira", texturas.MADEIRAS)
+
+    @property
+    def acabamento(self):
+        return ("madeira", "suavizacao", *(("cor",) if self.madeira == 'COR' else ()))
+
+    def materiais_de_madeira(self):
+        """Três materiais, com o veio ao longo de X, de Y e de Z."""
+        if self.madeira != 'COR' and texturas.procurar(self.madeira):
+            # O mapa UV já segue o veio de cada peça, então um material serve para todas.
+            madeira = criar_material("Madeira", self.cor, rugosidade=0.45)
+            return [self.texturizar(madeira, self.madeira, 0.8, 0.6)] * 3
+        if self.madeira != 'COR':
+            self.avisar_sem_textura(self.madeira)
+        return [criar_madeira("Madeira", self.cor, veio) for veio in 'XYZ']
