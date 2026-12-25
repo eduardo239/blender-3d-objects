@@ -5,7 +5,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from ..base import ObjetoBase, criar_material, medida, prop_cor
-from ..geometria import caixa, juntar
+from ..geometria import anel_retangular, caixa, cano, juntar, ligar_aneis, placa
 
 FRENTE, CAIXA, TAMPO, METAL, RODAPE = range(5)
 
@@ -15,76 +15,11 @@ QUINA = 0.0015  # arredondamento das peças de madeira
 ENCHIMENTO = 0.05  # tira ao lado do canto, para as portas não baterem
 
 
-def placa(retangulos, furos, z0, z1, canto):
-    """Chapa única com o contorno da união dos retângulos (x0, y0, x1, y1), com furos."""
-    def linhas(k):
-        valores = sorted(valor + d for r in retangulos + furos for valor in (r[k], r[k + 2])
-                         for d in (-canto, 0, canto))
-        unicos = [valores[0]]
-        for valor in valores[1:]:
-            if valor - unicos[-1] > canto * 0.01:
-                unicos.append(valor)
-        return unicos
-
-    def dentro(x, y, r):
-        return r[0] < x < r[2] and r[1] < y < r[3]
-
-    xs, ys = linhas(0), linhas(1)
-    celulas = set()
-    for i in range(len(xs) - 1):
-        for j in range(len(ys) - 1):
-            x, y = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
-            if (any(dentro(x, y, r) for r in retangulos)
-                    and not any(dentro(x, y, f) for f in furos)):
-                celulas.add((i, j))
-
-    canto_z = min(canto, (z1 - z0) * 0.3)
-    zs = [z0, z0 + canto_z, z1 - canto_z, z1]
-    verts, numero, faces = [], {}, []
-
-    def v(i, j, k):
-        if (i, j, k) not in numero:
-            numero[i, j, k] = len(verts)
-            verts.append((xs[i], ys[j], zs[k]))
-        return numero[i, j, k]
-
-    for i, j in sorted(celulas):
-        quina = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-        faces.append(tuple(v(a, b, 3) for a, b in quina))
-        faces.append(tuple(v(a, b, 0) for a, b in reversed(quina)))
-        vizinhos = [(i, j - 1), (i + 1, j), (i, j + 1), (i - 1, j)]
-        for lado, vizinho in enumerate(vizinhos):
-            if vizinho not in celulas:
-                a, b = quina[lado], quina[(lado + 1) % 4]
-                for k in range(3):
-                    faces.append((v(*a, k), v(*b, k), v(*b, k + 1), v(*a, k + 1)))
-    return verts, faces
-
-
-def ligar_aneis(aneis):
-    """Fecha um sólido ligando anéis com o mesmo número de pontos."""
-    n = len(aneis[0])
-    verts = [p for anel in aneis for p in anel]
-    faces = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k)
-             for i in range(len(aneis) - 1) for k in range(n)]
-    fim = (len(aneis) - 1) * n
-    faces.append(tuple(reversed(range(n))))
-    faces.append(tuple(range(fim, fim + n)))
-    return verts, faces
-
-
 def criar_cuba(x, y, largura, profundidade, fundura, z):
     """Cuba de inox com aba, apoiada no tampo de altura z."""
     def anel(folga, altura, raio):
-        meio_x, meio_y = largura / 2 + folga, profundidade / 2 + folga
-        raio = min(raio, meio_x * 0.9, meio_y * 0.9)
-        pontos = []
-        for quadrante, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
-            for i in range(5):
-                a = pi / 2 * (quadrante + i / 4)
-                pontos.append((x + sx * (meio_x - raio) + raio * cos(a),
-                               y + sy * (meio_y - raio) + raio * sin(a), altura))
-        return pontos
+        return anel_retangular(x, y, largura / 2 + folga, profundidade / 2 + folga, raio,
+                               altura)
 
     menor = min(largura, profundidade)
     raio = menor * 0.14
@@ -98,19 +33,6 @@ def criar_cuba(x, y, largura, profundidade, fundura, z):
         anel(-0.005, z + 0.003, raio), anel(-0.009, z - 0.001, raio),
         anel(-0.01, fundo + 0.02, raio), anel(-0.025, fundo + esp, raio),
         anel(-menor * 0.25, fundo + esp, raio)])
-
-
-def cano(pontos, raio, lados=10):
-    """Cano que segue pontos (y, z) em um plano de x constante: ((x, y, z), ...)."""
-    aneis = []
-    for i, (x, y, z) in enumerate(pontos):
-        _, y0, z0 = pontos[max(i - 1, 0)]
-        _, y1, z1 = pontos[min(i + 1, len(pontos) - 1)]
-        tam = ((y1 - y0) ** 2 + (z1 - z0) ** 2) ** 0.5
-        ny, nz = (z1 - z0) / tam, -(y1 - y0) / tam
-        aneis.append([(x + raio * cos(a), y + ny * raio * sin(a), z + nz * raio * sin(a))
-                      for a in (2 * pi * k / lados for k in range(lados))])
-    return ligar_aneis(aneis)
 
 
 def criar_torneira(x, y, z, altura, alcance):
