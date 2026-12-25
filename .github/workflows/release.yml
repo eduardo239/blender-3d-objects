@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gerar o zip e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          grep -qx "version = \"${TAG#v}\"" gerador_objetos/blender_manifest.toml
+          ZIP="$PWD/gerador_objetos-${TAG#v}.zip"
+          (cd gerador_objetos && zip -r "$ZIP" .)
+          gh release create "$TAG" "$ZIP" --generate-notes

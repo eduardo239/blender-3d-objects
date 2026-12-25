@@ -13,6 +13,7 @@ from .caneca import MESH_OT_objetos_caneca
 from .colher import MESH_OT_objetos_colher
 from .copo import MESH_OT_objetos_copo
 from .faca import MESH_OT_objetos_faca
+from .gabinete import MESH_OT_objetos_gabinete
 from .garfo import MESH_OT_objetos_garfo
 from .garrafa import MESH_OT_objetos_garrafa
 from .jarra import MESH_OT_objetos_jarra
@@ -35,6 +36,7 @@ CATEGORIAS = (
     ("Decoração",
      (MESH_OT_objetos_vela, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno)),
     ("Móveis", (MESH_OT_objetos_mesa, MESH_OT_objetos_cadeira)),
+    ("Cozinha", (MESH_OT_objetos_gabinete,)),
     ("Iluminação", (MESH_OT_objetos_pendente,)),
 )
 

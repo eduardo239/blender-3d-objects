@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "gerador_objetos"
-version = "1.4.0"
+version = "1.5.0"
 name = "Gerador de Objetos"
 tagline = "Cria louças, talheres, móveis e decoração ajustáveis"
 maintainer = "Oi"
