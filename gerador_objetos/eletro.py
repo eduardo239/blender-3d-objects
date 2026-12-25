@@ -6,7 +6,8 @@ Todos têm a frente virada para -Y e o fundo em y = 0, como o gabinete de cozinh
 from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from .base import ObjetoBase, criar_material, prop_cor
-from .geometria import caixa, haste, juntar, ligar_aneis, placa, suavizar_caminho
+from .geometria import (
+    almofada, caixa, haste, juntar, ligar_aneis, placa, placa_em_pe, suavizar_caminho)
 from .rotacao import girar
 
 CORPO, PRETO, VIDRO, METAL, LUZ = range(5)
@@ -127,6 +128,13 @@ class Montagem:
             px, pz = (x, z + s * meio * 0.82) if vertical else (x + s * meio * 0.82, z)
             self.caixa((px - g * 0.7, y1 - g * 0.5, pz - g * 0.7),
                        (px + g * 0.7, y + 0.002, pz + g * 0.7), METAL, g * 0.2)
+
+    def almofada(self, minimo, maximo, raio, material, estufa=0.0, eixo=2):
+        self.partes.append((*almofada(minimo, maximo, raio, estufa, eixo), material))
+
+    def em_pe(self, retangulos, furos, y0, y1, material, canto=0.003):
+        """Chapa em pé, com furos. Os retângulos são (x0, z0, x1, z1)."""
+        self.partes.append((*placa_em_pe(retangulos, furos, y0, y1, canto), material))
 
     def terminar(self):
         return juntar(self.partes)

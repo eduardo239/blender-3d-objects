@@ -32,6 +32,16 @@ def girar(perfil, segmentos):
     return verts, faces
 
 
+def girar_anel(contorno, segmentos):
+    """Gira um contorno fechado (raio, z), dado no sentido anti-horário, em torno de Z."""
+    n = len(contorno)
+    verts = [(r * cos(2 * pi * j / segmentos), r * sin(2 * pi * j / segmentos), z)
+             for j in range(segmentos) for r, z in contorno]
+    faces = [(j * n + k, (j + 1) % segmentos * n + k, (j + 1) % segmentos * n + (k + 1) % n,
+              j * n + (k + 1) % n) for j in range(segmentos) for k in range(n)]
+    return verts, faces
+
+
 def perfil_recipiente(raio, altura, parede, fundo, canto, alturas):
     """Perfil de um recipiente oco. raio(z) dá o raio externo em cada altura e
     alturas lista onde ficam as linhas da parede externa."""

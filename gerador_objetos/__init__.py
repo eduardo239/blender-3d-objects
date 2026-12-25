@@ -7,18 +7,25 @@ from .objetos import CATEGORIAS, CLASSES
 from .texturas import GeradorPreferences
 
 
+def criar_submenu(numero, categoria, classes):
+    def draw(self, context):
+        for classe in classes:
+            self.layout.operator(classe.bl_idname, icon=classe.icone)
+
+    nome = f"VIEW3D_MT_objetos_categoria_{numero}"
+    return type(nome, (bpy.types.Menu,), {"bl_idname": nome, "bl_label": categoria, "draw": draw})
+
+
+SUBMENUS = tuple(criar_submenu(i, *categoria) for i, categoria in enumerate(CATEGORIAS))
+
+
 class VIEW3D_MT_objetos_prontos(bpy.types.Menu):
     bl_idname = "VIEW3D_MT_objetos_prontos"
     bl_label = "Objetos prontos"
 
     def draw(self, context):
-        layout = self.layout
-        for i, (categoria, classes) in enumerate(CATEGORIAS):
-            if i:
-                layout.separator()
-            layout.label(text=categoria)
-            for classe in classes:
-                layout.operator(classe.bl_idname, icon=classe.icone)
+        for submenu in SUBMENUS:
+            self.layout.menu(submenu.bl_idname)
 
 
 class VIEW3D_PT_objetos_prontos(bpy.types.Panel):
@@ -36,7 +43,7 @@ class VIEW3D_PT_objetos_prontos(bpy.types.Panel):
                 coluna.operator(classe.bl_idname, icon=classe.icone)
 
 
-REGISTRAR = (GeradorPreferences, *CLASSES, VIEW3D_MT_objetos_prontos,
+REGISTRAR = (GeradorPreferences, *CLASSES, *SUBMENUS, VIEW3D_MT_objetos_prontos,
              VIEW3D_PT_objetos_prontos)
 
 

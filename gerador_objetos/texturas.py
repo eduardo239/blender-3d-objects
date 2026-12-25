@@ -7,6 +7,7 @@ coated_pine_diff_1k.jpg. Quando a textura não é encontrada, o objeto fica só 
 
 import os
 import re
+from math import pi
 
 import bpy
 from bpy.props import EnumProperty, StringProperty
@@ -32,16 +33,47 @@ PEDRAS = (
     ("marble_01", "Mármore em placas", 1.6),
     ("granite_tile", "Granito em placas", 3.0),
 )
-TAMANHOS = {nome: tamanho for nome, _, tamanho in MADEIRAS + PEDRAS}
+PISOS = (
+    ("laminate_floor_02", "Laminado claro", 1.3),
+    ("laminate_floor_03", "Laminado mel", 2.0),
+    ("wood_floor", "Assoalho escuro", 1.6),
+    ("laminate_floor", "Taquinhos", 2.0),
+    ("interior_tiles", "Cerâmica na diagonal", 1.8),
+    ("floor_tiles_06", "Xadrez", 1.6),
+    ("floor_tiles_04", "Pedra bege", 2.0),
+    ("tiled_floor_001", "Cerâmica ferrugem", 2.0),
+    ("square_tiles_03", "Pastilha", 0.9),
+    ("patterned_terracotta_tiling", "Ladrilho terracota", 1.4),
+    ("marble_01", "Mármore em placas", 1.6),
+    ("granite_tile", "Granito em placas", 3.0),
+)
+PAREDES = (
+    ("painted_plaster_wall", "Reboco claro", 2.0),
+    ("white_stucco_02", "Grafiato branco", 1.5),
+    ("blue_plaster_wall", "Massa azul", 2.0),
+    ("red_brick", "Tijolo à vista", 1.35),
+    ("brick_wall_10", "Tijolo escuro", 1.4),
+    ("long_white_tiles", "Azulejo branco", 1.5),
+    ("rounded_square_tiled_wall", "Pastilha", 1.0),
+)
+TETOS = (
+    ("painted_plaster_wall", "Reboco claro", 2.0),
+    ("white_stucco_02", "Grafiato branco", 1.5),
+    ("hinoki_planks", "Forro de madeira", 1.6),
+)
+TAMANHOS = {nome: tamanho
+            for nome, _, tamanho in MADEIRAS + PEDRAS + PISOS + PAREDES + TETOS}
+# Imagens em que as tábuas correm na vertical.
+EM_PE = {"laminate_floor_03", "wood_floor"}
 
 ARQUIVO = re.compile(r"(.+)_(diff|diffuse|rough|nor_gl)_\d+k\.(jpg|jpeg|png|exr)$", re.I)
 _indices = {}  # pasta: {nome: {tipo: caminho}}
 
 
-def prop_textura(nome, texturas):
+def prop_textura(nome, texturas, padrao=None):
     itens = [(t, rotulo, f"Textura {t}, do Poly Haven") for t, rotulo, _ in texturas]
     itens.append(('COR', "Só cor", "Sem imagem, com a cor escolhida"))
-    return EnumProperty(name=nome, items=itens, default=itens[0][0])
+    return EnumProperty(name=nome, items=itens, default=padrao or itens[0][0])
 
 
 def pasta_de_texturas():
@@ -88,6 +120,8 @@ def aplicar(material, nome, brilho=1.0, relevo=1.0):
     uv = novo('ShaderNodeUVMap', -1100, 0)
     escala = novo('ShaderNodeMapping', -900, 0)
     escala.inputs["Scale"].default_value = [1 / TAMANHOS[nome]] * 3
+    if nome in EM_PE:
+        escala.inputs["Rotation"].default_value[2] = pi / 2
     ligar(uv.outputs["UV"], escala.inputs["Vector"])
 
     def imagem(tipo, dy):

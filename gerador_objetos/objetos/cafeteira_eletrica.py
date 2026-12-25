@@ -7,7 +7,7 @@ from bpy.props import BoolProperty, FloatProperty
 from ..base import criar_material, medida, prop_cor
 from ..eletro import CORPO, LUZ, METAL, PRETO, VIDRO, Eletrodomestico, Montagem
 from ..geometria import anel_retangular, curva
-from ..rotacao import girar, perfil_recipiente
+from ..rotacao import girar, girar_anel, perfil_recipiente
 
 JARRA, CAFE = 5, 6
 
@@ -17,12 +17,8 @@ def cinta(x, y, z0, z1, dentro, fora, material, lados=48):
     canto = min(z1 - z0, fora - dentro) * 0.25
     contorno = ((dentro, z0), (fora - canto, z0), (fora, z0 + canto), (fora, z1 - canto),
                 (fora - canto, z1), (dentro, z1))
-    n = len(contorno)
-    verts = [(x + r * cos(2 * pi * j / lados), y + r * sin(2 * pi * j / lados), z)
-             for j in range(lados) for r, z in contorno]
-    faces = [(j * n + k, (j + 1) % lados * n + k, (j + 1) % lados * n + (k + 1) % n,
-              j * n + (k + 1) % n) for j in range(lados) for k in range(n)]
-    return verts, faces, material
+    verts, faces = girar_anel(contorno, lados)
+    return [(x + a, y + b, z) for a, b, z in verts], faces, material
 
 
 def criar_jarra(m, x, y, z, raio, altura, cafe):

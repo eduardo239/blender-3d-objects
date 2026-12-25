@@ -87,7 +87,11 @@ def caixa(minimo, maximo, canto, cortes=()):
         eixos.append([a, a + c, b - c, b])
     c0, c1 = eixos[2][1], eixos[2][2]
     eixos[2] = sorted(eixos[2] + [z for z in cortes if c0 < z < c1])
+    return caixa_dividida(eixos)
 
+
+def caixa_dividida(eixos):
+    """Caixa fechada, dividida nas posições dadas para cada eixo."""
     verts, numero, faces = [], {}, []
 
     def v(indice):
@@ -108,6 +112,28 @@ def caixa(minimo, maximo, canto, cortes=()):
                         face.append(v(tuple(indice)))
                     faces.append(tuple(face) if lado else tuple(reversed(face)))
     return verts, faces
+
+
+def almofada(minimo, maximo, raio, estufa=0.0, eixo=2):
+    """Bloco macio, de cantos redondos. estufa é quanto o meio cresce no eixo dado."""
+    centro = [(a + b) / 2 for a, b in zip(minimo, maximo)]
+    meio = [(b - a) / 2 for a, b in zip(minimo, maximo)]
+    raio = min(raio, *(m * 0.95 for m in meio))
+    dentro = [m - raio for m in meio]
+    eixos = [[-m, -m + raio * 0.45, -d, -d * 0.4, d * 0.4, d, m - raio * 0.45, m]
+             for m, d in zip(meio, dentro)]
+    verts, faces = caixa_dividida(eixos)
+    p, q = (eixo + 1) % 3, (eixo + 2) % 3
+    novos = []
+    for vert in verts:
+        base = [max(-d, min(d, k)) for k, d in zip(vert, dentro)]
+        sobra = [k - b for k, b in zip(vert, base)]
+        tam = sum(s * s for s in sobra) ** 0.5
+        ponto = [b + s / tam * raio for b, s in zip(base, sobra)]
+        cresce = (1 - (ponto[p] / meio[p]) ** 2) * (1 - (ponto[q] / meio[q]) ** 2)
+        ponto[eixo] += ponto[eixo] / meio[eixo] * estufa * cresce
+        novos.append(tuple(c + k for c, k in zip(centro, ponto)))
+    return novos, faces
 
 
 def placa(retangulos, furos, z0, z1, canto):
@@ -154,6 +180,18 @@ def placa(retangulos, furos, z0, z1, canto):
                 for k in range(3):
                     faces.append((v(*a, k), v(*b, k), v(*b, k + 1), v(*a, k + 1)))
     return verts, faces
+
+
+def placa_em_pe(retangulos, furos, y0, y1, canto):
+    """Como placa(), mas em pé: os retângulos são (x0, z0, x1, z1), entre y0 e y1."""
+    verts, faces = placa(retangulos, furos, -y1, -y0, canto)
+    return [(x, -h, z) for x, z, h in verts], faces
+
+
+def virar(verts, angulo, x=0.0, y=0.0):
+    """Gira os pontos em torno do eixo Z e depois os desloca."""
+    c, s = cos(angulo), sin(angulo)
+    return [(a * c - b * s + x, a * s + b * c + y, z) for a, b, z in verts]
 
 
 def ligar_aneis(aneis):

@@ -24,15 +24,28 @@ from .gabinete import MESH_OT_objetos_gabinete
 from .garfo import MESH_OT_objetos_garfo
 from .garrafa import MESH_OT_objetos_garrafa
 from .geladeira import MESH_OT_objetos_geladeira
+from .janela import MESH_OT_objetos_janela
 from .jarra import MESH_OT_objetos_jarra
 from .jogo_americano import MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular
 from .lava_loucas import MESH_OT_objetos_lava_loucas
+from .maquina_lavar import MESH_OT_objetos_maquina_lavar
 from .mesa import MESH_OT_objetos_mesa
 from .mesa_redonda import MESH_OT_objetos_mesa_redonda
 from .micro_ondas import MESH_OT_objetos_micro_ondas
+from .paredes import MESH_OT_objetos_paredes
 from .pendente import MESH_OT_objetos_pendente
+from .piso import MESH_OT_objetos_piso
+from .plafon import MESH_OT_objetos_plafon
+from .porta import MESH_OT_objetos_porta
 from .prato import MESH_OT_objetos_prato
+from .quadros import MESH_OT_objetos_quadros
+from .rack_tv import MESH_OT_objetos_rack_tv
+from .sofa import MESH_OT_objetos_sofa
 from .taca import MESH_OT_objetos_taca
+from .tanque import MESH_OT_objetos_tanque
+from .tapete import MESH_OT_objetos_tapete
+from .teto import MESH_OT_objetos_teto
+from .tv import MESH_OT_objetos_tv
 from .vaso import MESH_OT_objetos_vaso
 from .vaso_pequeno import MESH_OT_objetos_vaso_pequeno
 from .vela import MESH_OT_objetos_vela
@@ -45,9 +58,11 @@ CATEGORIAS = (
      (MESH_OT_objetos_caneca, MESH_OT_objetos_copo, MESH_OT_objetos_jarra)),
     ("Vinho", (MESH_OT_objetos_taca, MESH_OT_objetos_garrafa)),
     ("Decoração",
-     (MESH_OT_objetos_vela, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno)),
+     (MESH_OT_objetos_vela, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno,
+      MESH_OT_objetos_quadros, MESH_OT_objetos_tapete)),
     ("Móveis",
      (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira)),
+    ("Sala", (MESH_OT_objetos_sofa, MESH_OT_objetos_rack_tv, MESH_OT_objetos_tv)),
     ("Cozinha", (MESH_OT_objetos_gabinete,)),
     ("Eletrodomésticos",
      (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
@@ -55,7 +70,11 @@ CATEGORIAS = (
     ("Café",
      (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
       MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
-    ("Iluminação", (MESH_OT_objetos_pendente,)),
+    ("Lavanderia", (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque)),
+    ("Iluminação", (MESH_OT_objetos_pendente, MESH_OT_objetos_plafon)),
+    ("Construção",
+     (MESH_OT_objetos_piso, MESH_OT_objetos_paredes, MESH_OT_objetos_teto,
+      MESH_OT_objetos_porta, MESH_OT_objetos_janela)),
 )
 
 CLASSES = tuple(classe for _, classes in CATEGORIAS for classe in classes)
