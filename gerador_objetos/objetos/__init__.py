@@ -8,6 +8,7 @@ Para incluir um objeto novo:
    se atualizam sozinhos.
 """
 
+from .airfryer import MESH_OT_objetos_airfryer
 from .cadeira import MESH_OT_objetos_cadeira
 from .caneca import MESH_OT_objetos_caneca
 from .coifa import MESH_OT_objetos_coifa
@@ -23,6 +24,7 @@ from .jarra import MESH_OT_objetos_jarra
 from .jogo_americano import MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular
 from .lava_loucas import MESH_OT_objetos_lava_loucas
 from .mesa import MESH_OT_objetos_mesa
+from .mesa_redonda import MESH_OT_objetos_mesa_redonda
 from .micro_ondas import MESH_OT_objetos_micro_ondas
 from .pendente import MESH_OT_objetos_pendente
 from .prato import MESH_OT_objetos_prato
@@ -40,11 +42,12 @@ CATEGORIAS = (
     ("Vinho", (MESH_OT_objetos_taca, MESH_OT_objetos_garrafa)),
     ("Decoração",
      (MESH_OT_objetos_vela, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno)),
-    ("Móveis", (MESH_OT_objetos_mesa, MESH_OT_objetos_cadeira)),
+    ("Móveis",
+     (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira)),
     ("Cozinha", (MESH_OT_objetos_gabinete,)),
     ("Eletrodomésticos",
      (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
-      MESH_OT_objetos_micro_ondas, MESH_OT_objetos_lava_loucas)),
+      MESH_OT_objetos_micro_ondas, MESH_OT_objetos_airfryer, MESH_OT_objetos_lava_loucas)),
     ("Iluminação", (MESH_OT_objetos_pendente,)),
 )
 
