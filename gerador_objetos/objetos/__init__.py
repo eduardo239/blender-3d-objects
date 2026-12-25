@@ -10,6 +10,10 @@ Para incluir um objeto novo:
 
 from .airfryer import MESH_OT_objetos_airfryer
 from .cadeira import MESH_OT_objetos_cadeira
+from .cafe_capsulas import MESH_OT_objetos_cafe_capsulas
+from .cafe_expresso import MESH_OT_objetos_cafe_expresso
+from .cafeteira_eletrica import MESH_OT_objetos_cafeteira_eletrica
+from .cafeteira_italiana import MESH_OT_objetos_cafeteira_italiana
 from .caneca import MESH_OT_objetos_caneca
 from .coifa import MESH_OT_objetos_coifa
 from .colher import MESH_OT_objetos_colher
@@ -48,6 +52,9 @@ CATEGORIAS = (
     ("Eletrodomésticos",
      (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
       MESH_OT_objetos_micro_ondas, MESH_OT_objetos_airfryer, MESH_OT_objetos_lava_loucas)),
+    ("Café",
+     (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
+      MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
     ("Iluminação", (MESH_OT_objetos_pendente,)),
 )
 

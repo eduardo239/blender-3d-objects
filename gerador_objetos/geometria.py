@@ -193,6 +193,50 @@ def cano(pontos, raio, lados=10):
     return ligar_aneis(aneis)
 
 
+def suavizar_caminho(pontos, passos=5):
+    """Curva (Catmull-Rom) que passa por todos os pontos (x, y, z)."""
+    caminho = []
+    for i in range(len(pontos) - 1):
+        a, b = pontos[max(i - 1, 0)], pontos[i]
+        c, d = pontos[i + 1], pontos[min(i + 2, len(pontos) - 1)]
+        for t in (k / passos for k in range(passos)):
+            caminho.append(tuple(
+                0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t
+                       + (3 * q - p - 3 * r + s) * t ** 3)
+                for p, q, r, s in zip(a, b, c, d)))
+    return caminho + [pontos[-1]]
+
+
+def haste(pontos, lado, largura, grossura, lados=12):
+    """Barra de seção oval ao longo de um caminho plano, como uma alça ou um bico.
+
+    lado é o vetor unitário perpendicular ao plano do caminho; a largura é medida
+    nele. Largura e grossura podem ser um número ou uma lista, uma por ponto."""
+    n = len(pontos)
+    larguras = largura if isinstance(largura, list) else [largura] * n
+    grossuras = grossura if isinstance(grossura, list) else [grossura] * n
+    # Anéis extras junto às pontas, que a suavização encurtaria.
+    secoes = list(zip(pontos, larguras, grossuras))
+    for i, j in ((0, 1), (-1, -2)):
+        p, q = secoes[i], secoes[j]
+        perto = (tuple(a + (b - a) * 0.1 for a, b in zip(p[0], q[0])),
+                 p[1] + (q[1] - p[1]) * 0.1, p[2] + (q[2] - p[2]) * 0.1)
+        secoes.insert(1 if i == 0 else len(secoes) - 1, perto)
+
+    aneis = []
+    for i, (centro, larg, gros) in enumerate(secoes):
+        antes, depois = secoes[max(i - 1, 0)][0], secoes[min(i + 1, len(secoes) - 1)][0]
+        t = [b - a for a, b in zip(antes, depois)]
+        tam = sum(k * k for k in t) ** 0.5
+        t = [k / tam for k in t]
+        u = (lado[1] * t[2] - lado[2] * t[1], lado[2] * t[0] - lado[0] * t[2],
+             lado[0] * t[1] - lado[1] * t[0])
+        aneis.append([tuple(c + a * gros / 2 * cos(g) + b * larg / 2 * sin(g)
+                            for c, a, b in zip(centro, u, lado))
+                      for g in (2 * pi * k / lados for k in range(lados))])
+    return ligar_aneis(aneis)
+
+
 def juntar(partes):
     """Une partes (vértices, faces, material) em uma malha só. O material é um índice
     para a parte toda ou uma lista com o índice de cada face.

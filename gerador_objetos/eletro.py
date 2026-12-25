@@ -6,7 +6,7 @@ Todos têm a frente virada para -Y e o fundo em y = 0, como o gabinete de cozinh
 from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from .base import ObjetoBase, criar_material, prop_cor
-from .geometria import caixa, juntar
+from .geometria import caixa, haste, juntar, ligar_aneis, placa, suavizar_caminho
 from .rotacao import girar
 
 CORPO, PRETO, VIDRO, METAL, LUZ = range(5)
@@ -94,6 +94,20 @@ class Montagem:
         else:
             verts = [(x + a, y + b, z + h) for a, b, h in verts]
         self.partes.append((verts, faces, material))
+
+    def aneis(self, aneis, material):
+        """Sólido que liga anéis com o mesmo número de pontos."""
+        self.partes.append((*ligar_aneis(aneis), material))
+
+    def haste(self, pontos, lado, largura, grossura, material, passos=5):
+        """Barra oval que passa suavemente pelos pontos. Veja geometria.haste()."""
+        caminho = suavizar_caminho(pontos, passos)
+        self.partes.append((*haste(caminho, lado, largura, grossura), material))
+
+    def perfil_lateral(self, retangulos, meio_x, material, canto=0.004):
+        """Corpo com o contorno de perfil dado por retângulos (y0, z0, y1, z1)."""
+        verts, faces = placa(retangulos, [], -meio_x, meio_x, canto)
+        self.partes.append(([(x, y, z) for y, z, x in verts], faces, material))
 
     def botao(self, x, y, z, raio, altura, material=METAL):
         """Botão giratório saindo da frente do aparelho."""
