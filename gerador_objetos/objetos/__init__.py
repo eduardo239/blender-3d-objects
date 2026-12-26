@@ -12,11 +12,14 @@ from .abajur import MESH_OT_objetos_abajur
 from .airfryer import MESH_OT_objetos_airfryer
 from .almofadas import MESH_OT_objetos_almofadas
 from .aparador import MESH_OT_objetos_aparador
+from .ar_condicionado import MESH_OT_objetos_ar_condicionado
 from .armario_banheiro import MESH_OT_objetos_armario_banheiro
+from .banheira import MESH_OT_objetos_banheira
 from .banqueta import MESH_OT_objetos_banqueta
 from .batedeira import MESH_OT_objetos_batedeira
 from .beliche import MESH_OT_objetos_beliche
 from .berco import MESH_OT_objetos_berco
+from .botijao import MESH_OT_objetos_botijao
 from .cadeira import MESH_OT_objetos_cadeira
 from .cadeira_escritorio import MESH_OT_objetos_cadeira_escritorio
 from .cafe_capsulas import MESH_OT_objetos_cafe_capsulas
@@ -26,7 +29,9 @@ from .cafeteira_italiana import MESH_OT_objetos_cafeteira_italiana
 from .caixas_som import MESH_OT_objetos_caixas_som
 from .cama import MESH_OT_objetos_cama
 from .caneca import MESH_OT_objetos_caneca
+from .cesto_roupa import MESH_OT_objetos_cesto_roupa
 from .chaleira import MESH_OT_objetos_chaleira
+from .churrasqueira import MESH_OT_objetos_churrasqueira
 from .chuveiro import MESH_OT_objetos_chuveiro
 from .coifa import MESH_OT_objetos_coifa
 from .colher import MESH_OT_objetos_colher
@@ -34,9 +39,12 @@ from .comoda import MESH_OT_objetos_comoda
 from .computador import MESH_OT_objetos_computador
 from .copo import MESH_OT_objetos_copo
 from .cortina import MESH_OT_objetos_cortina
+from .escada import MESH_OT_objetos_escada
 from .escorredor import MESH_OT_objetos_escorredor
+from .espelho import MESH_OT_objetos_espelho
 from .estante import MESH_OT_objetos_estante
 from .faca import MESH_OT_objetos_faca
+from .ferro import MESH_OT_objetos_ferro
 from .filtro_agua import MESH_OT_objetos_filtro_agua
 from .fogao import MESH_OT_objetos_fogao
 from .fruteira import MESH_OT_objetos_fruteira
@@ -47,9 +55,11 @@ from .geladeira import MESH_OT_objetos_geladeira
 from .guarda_roupa import MESH_OT_objetos_guarda_roupa
 from .impressora import MESH_OT_objetos_impressora
 from .janela import MESH_OT_objetos_janela
+from .jardim import MESH_OT_objetos_cadeira_jardim, MESH_OT_objetos_mesa_jardim
 from .jarra import MESH_OT_objetos_jarra
 from .jogo_americano import MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular
 from .lava_loucas import MESH_OT_objetos_lava_loucas
+from .limpeza import MESH_OT_objetos_balde, MESH_OT_objetos_rodo, MESH_OT_objetos_vassoura
 from .liquidificador import MESH_OT_objetos_liquidificador
 from .lixeira import MESH_OT_objetos_lixeira
 from .luminaria_chao import MESH_OT_objetos_luminaria_chao
@@ -64,30 +74,42 @@ from .micro_ondas import MESH_OT_objetos_micro_ondas
 from .mouse import MESH_OT_objetos_mouse
 from .notebook import MESH_OT_objetos_notebook
 from .panelas import MESH_OT_objetos_frigideira, MESH_OT_objetos_panela
+from .papel_higienico import MESH_OT_objetos_papel_higienico
 from .paredes import MESH_OT_objetos_paredes
 from .pendente import MESH_OT_objetos_pendente
 from .penteadeira import MESH_OT_objetos_penteadeira
+from .pia_banheiro import MESH_OT_objetos_porta_escovas, MESH_OT_objetos_saboneteira
 from .piso import MESH_OT_objetos_piso
 from .plafon import MESH_OT_objetos_plafon
+from .planta import MESH_OT_objetos_planta
 from .poltrona import MESH_OT_objetos_poltrona
 from .porta import MESH_OT_objetos_porta
+from .portao import MESH_OT_objetos_portao
 from .prato import MESH_OT_objetos_prato
 from .quadros import MESH_OT_objetos_quadros
 from .rack_tv import MESH_OT_objetos_rack_tv
+from .rede import MESH_OT_objetos_rede
+from .relogio import MESH_OT_objetos_relogio
 from .sofa import MESH_OT_objetos_sofa
 from .tabua import MESH_OT_objetos_tabua
+from .tabua_passar import MESH_OT_objetos_tabua_passar
 from .taca import MESH_OT_objetos_taca
 from .tanque import MESH_OT_objetos_tanque
 from .tapete import MESH_OT_objetos_tapete
+from .tapete_banheiro import MESH_OT_objetos_tapete_banheiro
 from .teclado import MESH_OT_objetos_teclado
 from .teto import MESH_OT_objetos_teto
 from .tigelas import MESH_OT_objetos_tigelas, MESH_OT_objetos_travessa
+from .toalheiro import MESH_OT_objetos_toalheiro
+from .tomada import MESH_OT_objetos_tomada
 from .torradeira import MESH_OT_objetos_torradeira
 from .tv import MESH_OT_objetos_tv
+from .varal import MESH_OT_objetos_varal
 from .vaso import MESH_OT_objetos_vaso
 from .vaso_pequeno import MESH_OT_objetos_vaso_pequeno
 from .vaso_sanitario import MESH_OT_objetos_vaso_sanitario
 from .vela import MESH_OT_objetos_vela
+from .ventilador_teto import MESH_OT_objetos_ventilador_teto
 
 CATEGORIAS = (
     ("Talheres", (MESH_OT_objetos_garfo, MESH_OT_objetos_faca, MESH_OT_objetos_colher)),
@@ -129,9 +151,21 @@ CATEGORIAS = (
      (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
       MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
     ("Banheiro",
-     (MESH_OT_objetos_vaso_sanitario, MESH_OT_objetos_chuveiro, MESH_OT_objetos_armario_banheiro,
-      MESH_OT_objetos_lixeira)),
-    ("Lavanderia", (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque)),
+     (MESH_OT_objetos_vaso_sanitario, MESH_OT_objetos_chuveiro, MESH_OT_objetos_banheira,
+      MESH_OT_objetos_armario_banheiro, MESH_OT_objetos_toalheiro,
+      MESH_OT_objetos_papel_higienico, MESH_OT_objetos_saboneteira,
+      MESH_OT_objetos_porta_escovas, MESH_OT_objetos_tapete_banheiro, MESH_OT_objetos_lixeira)),
+    ("Lavanderia",
+     (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque, MESH_OT_objetos_cesto_roupa,
+      MESH_OT_objetos_varal, MESH_OT_objetos_tabua_passar, MESH_OT_objetos_ferro,
+      MESH_OT_objetos_vassoura, MESH_OT_objetos_rodo, MESH_OT_objetos_balde)),
+    ("Casa em geral",
+     (MESH_OT_objetos_ventilador_teto, MESH_OT_objetos_ar_condicionado, MESH_OT_objetos_tomada,
+      MESH_OT_objetos_relogio, MESH_OT_objetos_espelho, MESH_OT_objetos_planta,
+      MESH_OT_objetos_escada)),
+    ("Área externa",
+     (MESH_OT_objetos_portao, MESH_OT_objetos_churrasqueira, MESH_OT_objetos_mesa_jardim,
+      MESH_OT_objetos_cadeira_jardim, MESH_OT_objetos_rede, MESH_OT_objetos_botijao)),
     ("Iluminação", (MESH_OT_objetos_pendente, MESH_OT_objetos_plafon)),
     ("Construção",
      (MESH_OT_objetos_piso, MESH_OT_objetos_paredes, MESH_OT_objetos_teto,
