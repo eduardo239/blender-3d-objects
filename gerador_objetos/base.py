@@ -99,6 +99,33 @@ def criar_tecido(nome, cor, trama=900.0):
     return material
 
 
+def criar_tecido_fino(nome, cor, passa=0.5, furos=0.0):
+    """Tecido que deixa a luz atravessar, como o de cortina e de cúpula de abajur.
+
+    passa é quanto de luz atravessa e furos é quanto dá para ver do outro lado."""
+    material = criar_tecido(nome, cor)
+    nos, ligar = material.node_tree.nodes, material.node_tree.links.new
+    principal = next(no for no in nos if no.type == 'BSDF_PRINCIPLED')
+    saida = next(no for no in nos if no.type == 'OUTPUT_MATERIAL')
+    x, y = saida.location
+    ultimo = principal.outputs[0]
+    for tipo, quanto, tom in (('ShaderNodeBsdfTranslucent', passa, cor),
+                              ('ShaderNodeBsdfTransparent', furos, (1.0, 1.0, 1.0, 1.0))):
+        if not quanto:
+            continue
+        luz, mistura = nos.new(tipo), nos.new('ShaderNodeMixShader')
+        luz.inputs[0].default_value = tom
+        luz.location, mistura.location = (x - 200, y - 200), (x, y)
+        mistura.inputs[0].default_value = quanto
+        ligar(ultimo, mistura.inputs[1])
+        ligar(luz.outputs[0], mistura.inputs[2])
+        ultimo = mistura.outputs[0]
+        x += 200
+    saida.location = (x, y)
+    ligar(ultimo, saida.inputs["Surface"])
+    return material
+
+
 def criar_vidro_plano(nome, cor=(1.0, 1.0, 1.0, 1.0)):
     """Vidro de porta e janela, que deixa a luz passar sem fazer sombra."""
     material = criar_material(nome, cor, rugosidade=0.0, transmissao=1.0, ior=1.45)

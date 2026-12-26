@@ -194,15 +194,26 @@ def virar(verts, angulo, x=0.0, y=0.0):
     return [(a * c - b * s + x, a * s + b * c + y, z) for a, b, z in verts]
 
 
-def ligar_aneis(aneis):
-    """Fecha um sólido ligando anéis com o mesmo número de pontos."""
+def inclinar(verts, angulo, y, z):
+    """Gira os pontos em torno do eixo X que passa por (y, z), deitando para trás."""
+    c, s = cos(angulo), sin(angulo)
+    return [(a, y + (b - y) * c + (h - z) * s, z + (h - z) * c - (b - y) * s) for a, b, h in verts]
+
+
+def ligar_aneis(aneis, fechado=False):
+    """Fecha um sólido ligando anéis com o mesmo número de pontos.
+
+    fechado liga o último anel ao primeiro, como em um assento, que é furado no meio."""
     n = len(aneis[0])
     verts = [p for anel in aneis for p in anel]
     faces = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k)
              for i in range(len(aneis) - 1) for k in range(n)]
     fim = (len(aneis) - 1) * n
-    faces.append(tuple(reversed(range(n))))
-    faces.append(tuple(range(fim, fim + n)))
+    if fechado:
+        faces += [(fim + k, fim + (k + 1) % n, (k + 1) % n, k) for k in range(n)]
+    else:
+        faces.append(tuple(reversed(range(n))))
+        faces.append(tuple(range(fim, fim + n)))
     return verts, faces
 
 

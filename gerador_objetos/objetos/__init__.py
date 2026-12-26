@@ -8,32 +8,48 @@ Para incluir um objeto novo:
    se atualizam sozinhos.
 """
 
+from .abajur import MESH_OT_objetos_abajur
 from .airfryer import MESH_OT_objetos_airfryer
+from .armario_banheiro import MESH_OT_objetos_armario_banheiro
+from .beliche import MESH_OT_objetos_beliche
+from .berco import MESH_OT_objetos_berco
 from .cadeira import MESH_OT_objetos_cadeira
 from .cafe_capsulas import MESH_OT_objetos_cafe_capsulas
 from .cafe_expresso import MESH_OT_objetos_cafe_expresso
 from .cafeteira_eletrica import MESH_OT_objetos_cafeteira_eletrica
 from .cafeteira_italiana import MESH_OT_objetos_cafeteira_italiana
+from .cama import MESH_OT_objetos_cama
 from .caneca import MESH_OT_objetos_caneca
+from .chuveiro import MESH_OT_objetos_chuveiro
 from .coifa import MESH_OT_objetos_coifa
 from .colher import MESH_OT_objetos_colher
+from .comoda import MESH_OT_objetos_comoda
+from .computador import MESH_OT_objetos_computador
 from .copo import MESH_OT_objetos_copo
+from .cortina import MESH_OT_objetos_cortina
 from .faca import MESH_OT_objetos_faca
 from .fogao import MESH_OT_objetos_fogao
 from .gabinete import MESH_OT_objetos_gabinete
 from .garfo import MESH_OT_objetos_garfo
 from .garrafa import MESH_OT_objetos_garrafa
 from .geladeira import MESH_OT_objetos_geladeira
+from .guarda_roupa import MESH_OT_objetos_guarda_roupa
 from .janela import MESH_OT_objetos_janela
 from .jarra import MESH_OT_objetos_jarra
 from .jogo_americano import MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular
 from .lava_loucas import MESH_OT_objetos_lava_loucas
+from .lixeira import MESH_OT_objetos_lixeira
 from .maquina_lavar import MESH_OT_objetos_maquina_lavar
 from .mesa import MESH_OT_objetos_mesa
+from .mesa_cabeceira import MESH_OT_objetos_mesa_cabeceira
+from .mesa_computador import MESH_OT_objetos_mesa_computador
 from .mesa_redonda import MESH_OT_objetos_mesa_redonda
 from .micro_ondas import MESH_OT_objetos_micro_ondas
+from .mouse import MESH_OT_objetos_mouse
+from .notebook import MESH_OT_objetos_notebook
 from .paredes import MESH_OT_objetos_paredes
 from .pendente import MESH_OT_objetos_pendente
+from .penteadeira import MESH_OT_objetos_penteadeira
 from .piso import MESH_OT_objetos_piso
 from .plafon import MESH_OT_objetos_plafon
 from .porta import MESH_OT_objetos_porta
@@ -44,10 +60,12 @@ from .sofa import MESH_OT_objetos_sofa
 from .taca import MESH_OT_objetos_taca
 from .tanque import MESH_OT_objetos_tanque
 from .tapete import MESH_OT_objetos_tapete
+from .teclado import MESH_OT_objetos_teclado
 from .teto import MESH_OT_objetos_teto
 from .tv import MESH_OT_objetos_tv
 from .vaso import MESH_OT_objetos_vaso
 from .vaso_pequeno import MESH_OT_objetos_vaso_pequeno
+from .vaso_sanitario import MESH_OT_objetos_vaso_sanitario
 from .vela import MESH_OT_objetos_vela
 
 CATEGORIAS = (
@@ -63,6 +81,13 @@ CATEGORIAS = (
     ("Móveis",
      (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira)),
     ("Sala", (MESH_OT_objetos_sofa, MESH_OT_objetos_rack_tv, MESH_OT_objetos_tv)),
+    ("Quarto",
+     (MESH_OT_objetos_cama, MESH_OT_objetos_beliche, MESH_OT_objetos_berco,
+      MESH_OT_objetos_guarda_roupa, MESH_OT_objetos_mesa_cabeceira, MESH_OT_objetos_comoda,
+      MESH_OT_objetos_penteadeira, MESH_OT_objetos_abajur, MESH_OT_objetos_cortina)),
+    ("Escritório",
+     (MESH_OT_objetos_mesa_computador, MESH_OT_objetos_computador, MESH_OT_objetos_notebook,
+      MESH_OT_objetos_teclado, MESH_OT_objetos_mouse)),
     ("Cozinha", (MESH_OT_objetos_gabinete,)),
     ("Eletrodomésticos",
      (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
@@ -70,6 +95,9 @@ CATEGORIAS = (
     ("Café",
      (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
       MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
+    ("Banheiro",
+     (MESH_OT_objetos_vaso_sanitario, MESH_OT_objetos_chuveiro, MESH_OT_objetos_armario_banheiro,
+      MESH_OT_objetos_lixeira)),
     ("Lavanderia", (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque)),
     ("Iluminação", (MESH_OT_objetos_pendente, MESH_OT_objetos_plafon)),
     ("Construção",

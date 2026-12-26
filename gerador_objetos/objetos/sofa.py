@@ -1,20 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-from math import cos, radians, sin
+from math import radians
 
 import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty
 
 from ..base import ObjetoBase, criar_material, criar_tecido, medida, prop_cor
 from ..eletro import Montagem
-from ..geometria import almofada
+from ..geometria import almofada, inclinar
 
 TECIDO, PES, ENFEITE = range(3)
-
-
-def inclinar(verts, angulo, y, z):
-    """Gira os pontos em torno do eixo X que passa por (y, z), deitando para trás."""
-    c, s = cos(angulo), sin(angulo)
-    return [(a, y + (b - y) * c + (h - z) * s, z + (h - z) * c - (b - y) * s) for a, b, h in verts]
 
 
 def criar_geometria(lugares, lugar, profundidade, altura, assento, braco, chaise, chaise_prof,

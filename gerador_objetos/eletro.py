@@ -116,18 +116,19 @@ class Montagem:
                     (raio, altura * 0.25), (raio * 0.92, altura * 0.95), (raio * 0.85, altura),
                     (raio * 0.4, altura)], x, y, z, material, de_frente=True)
 
-    def puxador(self, x, y, z, tamanho, vertical, grossura=0.016, afastar=0.04):
+    def puxador(self, x, y, z, tamanho, vertical, grossura=0.016, afastar=0.04,
+                material=METAL):
         """Barra presa por dois apoios, centrada em (x, z) na face da frente y."""
         g, meio = grossura / 2, tamanho / 2
         y0, y1 = y - afastar - g, y - afastar + g
         if vertical:
-            self.caixa((x - g, y0, z - meio), (x + g, y1, z + meio), METAL, g * 0.6)
+            self.caixa((x - g, y0, z - meio), (x + g, y1, z + meio), material, g * 0.6)
         else:
-            self.caixa((x - meio, y0, z - g), (x + meio, y1, z + g), METAL, g * 0.6)
+            self.caixa((x - meio, y0, z - g), (x + meio, y1, z + g), material, g * 0.6)
         for s in (-1, 1):
             px, pz = (x, z + s * meio * 0.82) if vertical else (x + s * meio * 0.82, z)
             self.caixa((px - g * 0.7, y1 - g * 0.5, pz - g * 0.7),
-                       (px + g * 0.7, y + 0.002, pz + g * 0.7), METAL, g * 0.2)
+                       (px + g * 0.7, y + 0.002, pz + g * 0.7), material, g * 0.2)
 
     def almofada(self, minimo, maximo, raio, material, estufa=0.0, eixo=2):
         self.partes.append((*almofada(minimo, maximo, raio, estufa, eixo), material))
