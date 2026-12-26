@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Lista dos objetos do plugin, separados por categoria.
+"""Lista dos objetos do plugin, separados por cômodo.
 
 Para incluir um objeto novo:
 1. Crie um arquivo nesta pasta com uma classe que herda de ObjetoBase
    (use prato.py como modelo) e escreva o método gerar().
-2. Importe a classe aqui e coloque-a em uma categoria. O menu e a barra lateral
+2. Importe a classe aqui e coloque-a em um grupo de COMODOS. O menu e a barra lateral
    se atualizam sozinhos.
 """
 
@@ -111,65 +111,95 @@ from .vaso_sanitario import MESH_OT_objetos_vaso_sanitario
 from .vela import MESH_OT_objetos_vela
 from .ventilador_teto import MESH_OT_objetos_ventilador_teto
 
-CATEGORIAS = (
-    ("Talheres", (MESH_OT_objetos_garfo, MESH_OT_objetos_faca, MESH_OT_objetos_colher)),
-    ("Pratos", (MESH_OT_objetos_prato,)),
-    ("Jogos americanos", (MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular)),
-    ("Canecas, copos e jarras",
-     (MESH_OT_objetos_caneca, MESH_OT_objetos_copo, MESH_OT_objetos_jarra)),
-    ("Vinho", (MESH_OT_objetos_taca, MESH_OT_objetos_garrafa)),
-    ("Decoração",
-     (MESH_OT_objetos_vela, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno,
-      MESH_OT_objetos_quadros, MESH_OT_objetos_tapete)),
-    ("Móveis",
-     (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira)),
-    ("Sala",
-     (MESH_OT_objetos_sofa, MESH_OT_objetos_poltrona, MESH_OT_objetos_almofadas,
-      MESH_OT_objetos_mesa_centro, MESH_OT_objetos_mesa_lateral, MESH_OT_objetos_aparador,
-      MESH_OT_objetos_estante, MESH_OT_objetos_rack_tv, MESH_OT_objetos_tv,
-      MESH_OT_objetos_luminaria_chao)),
-    ("Quarto",
-     (MESH_OT_objetos_cama, MESH_OT_objetos_beliche, MESH_OT_objetos_berco,
-      MESH_OT_objetos_guarda_roupa, MESH_OT_objetos_mesa_cabeceira, MESH_OT_objetos_comoda,
-      MESH_OT_objetos_penteadeira, MESH_OT_objetos_abajur, MESH_OT_objetos_cortina)),
-    ("Escritório",
-     (MESH_OT_objetos_mesa_computador, MESH_OT_objetos_cadeira_escritorio,
-      MESH_OT_objetos_computador, MESH_OT_objetos_notebook, MESH_OT_objetos_teclado,
-      MESH_OT_objetos_mouse, MESH_OT_objetos_impressora, MESH_OT_objetos_caixas_som,
-      MESH_OT_objetos_luminaria_mesa)),
-    ("Cozinha",
-     (MESH_OT_objetos_gabinete, MESH_OT_objetos_banqueta, MESH_OT_objetos_panela,
-      MESH_OT_objetos_frigideira, MESH_OT_objetos_tigelas, MESH_OT_objetos_travessa,
-      MESH_OT_objetos_tabua, MESH_OT_objetos_escorredor, MESH_OT_objetos_fruteira,
-      MESH_OT_objetos_filtro_agua)),
-    ("Eletrodomésticos",
-     (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
-      MESH_OT_objetos_micro_ondas, MESH_OT_objetos_airfryer, MESH_OT_objetos_lava_loucas,
-      MESH_OT_objetos_liquidificador, MESH_OT_objetos_batedeira, MESH_OT_objetos_torradeira,
-      MESH_OT_objetos_chaleira)),
-    ("Café",
-     (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
-      MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
-    ("Banheiro",
-     (MESH_OT_objetos_vaso_sanitario, MESH_OT_objetos_chuveiro, MESH_OT_objetos_banheira,
-      MESH_OT_objetos_armario_banheiro, MESH_OT_objetos_toalheiro,
-      MESH_OT_objetos_papel_higienico, MESH_OT_objetos_saboneteira,
-      MESH_OT_objetos_porta_escovas, MESH_OT_objetos_tapete_banheiro, MESH_OT_objetos_lixeira)),
-    ("Lavanderia",
-     (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque, MESH_OT_objetos_cesto_roupa,
-      MESH_OT_objetos_varal, MESH_OT_objetos_tabua_passar, MESH_OT_objetos_ferro,
-      MESH_OT_objetos_vassoura, MESH_OT_objetos_rodo, MESH_OT_objetos_balde)),
-    ("Casa em geral",
-     (MESH_OT_objetos_ventilador_teto, MESH_OT_objetos_ar_condicionado, MESH_OT_objetos_tomada,
-      MESH_OT_objetos_relogio, MESH_OT_objetos_espelho, MESH_OT_objetos_planta,
-      MESH_OT_objetos_escada)),
-    ("Área externa",
-     (MESH_OT_objetos_portao, MESH_OT_objetos_churrasqueira, MESH_OT_objetos_mesa_jardim,
-      MESH_OT_objetos_cadeira_jardim, MESH_OT_objetos_rede, MESH_OT_objetos_botijao)),
-    ("Iluminação", (MESH_OT_objetos_pendente, MESH_OT_objetos_plafon)),
-    ("Construção",
-     (MESH_OT_objetos_piso, MESH_OT_objetos_paredes, MESH_OT_objetos_teto,
-      MESH_OT_objetos_porta, MESH_OT_objetos_janela)),
+# Cada cômodo é um submenu, com os objetos separados em grupos.
+COMODOS = (
+    ("Sala de estar", (
+        ("Móveis",
+         (MESH_OT_objetos_sofa, MESH_OT_objetos_poltrona, MESH_OT_objetos_mesa_centro,
+          MESH_OT_objetos_mesa_lateral, MESH_OT_objetos_aparador, MESH_OT_objetos_estante,
+          MESH_OT_objetos_rack_tv)),
+        ("Eletrônicos e luz",
+         (MESH_OT_objetos_tv, MESH_OT_objetos_luminaria_chao)),
+        ("Decoração",
+         (MESH_OT_objetos_almofadas, MESH_OT_objetos_tapete, MESH_OT_objetos_quadros,
+          MESH_OT_objetos_relogio, MESH_OT_objetos_vaso, MESH_OT_objetos_vaso_pequeno,
+          MESH_OT_objetos_planta)),
+    )),
+    ("Sala de jantar", (
+        ("Móveis e luz",
+         (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira,
+          MESH_OT_objetos_pendente)),
+        ("Mesa posta",
+         (MESH_OT_objetos_prato, MESH_OT_objetos_garfo, MESH_OT_objetos_faca,
+          MESH_OT_objetos_colher, MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular,
+          MESH_OT_objetos_vela)),
+        ("Bebidas",
+         (MESH_OT_objetos_copo, MESH_OT_objetos_caneca, MESH_OT_objetos_jarra,
+          MESH_OT_objetos_taca, MESH_OT_objetos_garrafa)),
+    )),
+    ("Cozinha", (
+        ("Móveis",
+         (MESH_OT_objetos_gabinete, MESH_OT_objetos_banqueta)),
+        ("Eletrodomésticos",
+         (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,
+          MESH_OT_objetos_micro_ondas, MESH_OT_objetos_lava_loucas, MESH_OT_objetos_airfryer,
+          MESH_OT_objetos_liquidificador, MESH_OT_objetos_batedeira, MESH_OT_objetos_torradeira,
+          MESH_OT_objetos_chaleira)),
+        ("Café",
+         (MESH_OT_objetos_cafe_expresso, MESH_OT_objetos_cafe_capsulas,
+          MESH_OT_objetos_cafeteira_italiana, MESH_OT_objetos_cafeteira_eletrica)),
+        ("Utensílios",
+         (MESH_OT_objetos_panela, MESH_OT_objetos_frigideira, MESH_OT_objetos_tigelas,
+          MESH_OT_objetos_travessa, MESH_OT_objetos_tabua, MESH_OT_objetos_escorredor,
+          MESH_OT_objetos_fruteira, MESH_OT_objetos_filtro_agua)),
+    )),
+    ("Quarto", (
+        ("Camas",
+         (MESH_OT_objetos_cama, MESH_OT_objetos_beliche, MESH_OT_objetos_berco)),
+        ("Móveis",
+         (MESH_OT_objetos_guarda_roupa, MESH_OT_objetos_mesa_cabeceira, MESH_OT_objetos_comoda,
+          MESH_OT_objetos_penteadeira)),
+        ("Complementos",
+         (MESH_OT_objetos_abajur, MESH_OT_objetos_cortina, MESH_OT_objetos_espelho)),
+    )),
+    ("Escritório", (
+        ("Móveis e luz",
+         (MESH_OT_objetos_mesa_computador, MESH_OT_objetos_cadeira_escritorio,
+          MESH_OT_objetos_luminaria_mesa)),
+        ("Eletrônicos",
+         (MESH_OT_objetos_computador, MESH_OT_objetos_notebook, MESH_OT_objetos_teclado,
+          MESH_OT_objetos_mouse, MESH_OT_objetos_impressora, MESH_OT_objetos_caixas_som)),
+    )),
+    ("Banheiro", (
+        ("Louças e móveis",
+         (MESH_OT_objetos_vaso_sanitario, MESH_OT_objetos_chuveiro, MESH_OT_objetos_banheira,
+          MESH_OT_objetos_armario_banheiro)),
+        ("Acessórios",
+         (MESH_OT_objetos_toalheiro, MESH_OT_objetos_papel_higienico,
+          MESH_OT_objetos_saboneteira, MESH_OT_objetos_porta_escovas,
+          MESH_OT_objetos_tapete_banheiro, MESH_OT_objetos_lixeira)),
+    )),
+    ("Lavanderia", (
+        ("Roupas",
+         (MESH_OT_objetos_maquina_lavar, MESH_OT_objetos_tanque, MESH_OT_objetos_cesto_roupa,
+          MESH_OT_objetos_varal, MESH_OT_objetos_tabua_passar, MESH_OT_objetos_ferro)),
+        ("Limpeza",
+         (MESH_OT_objetos_vassoura, MESH_OT_objetos_rodo, MESH_OT_objetos_balde)),
+    )),
+    ("Área externa", (
+        ("Jardim",
+         (MESH_OT_objetos_mesa_jardim, MESH_OT_objetos_cadeira_jardim, MESH_OT_objetos_rede)),
+        ("Quintal",
+         (MESH_OT_objetos_portao, MESH_OT_objetos_churrasqueira, MESH_OT_objetos_botijao)),
+    )),
+    ("Casa toda", (
+        ("Construção",
+         (MESH_OT_objetos_piso, MESH_OT_objetos_paredes, MESH_OT_objetos_teto,
+          MESH_OT_objetos_porta, MESH_OT_objetos_janela, MESH_OT_objetos_escada)),
+        ("Luz, clima e energia",
+         (MESH_OT_objetos_plafon, MESH_OT_objetos_ventilador_teto,
+          MESH_OT_objetos_ar_condicionado, MESH_OT_objetos_tomada)),
+    )),
 )
 
-CLASSES = tuple(classe for _, classes in CATEGORIAS for classe in classes)
+CLASSES = tuple(classe for _, grupos in COMODOS for _, classes in grupos for classe in classes)

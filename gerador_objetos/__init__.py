@@ -3,20 +3,21 @@
 
 import bpy
 
-from .objetos import CATEGORIAS, CLASSES
+from .objetos import CLASSES, COMODOS
 from .texturas import GeradorPreferences
 
 
-def criar_submenu(numero, categoria, classes):
+def criar_submenu(numero, comodo, grupos):
     def draw(self, context):
-        for classe in classes:
-            self.layout.operator(classe.bl_idname, icon=classe.icone)
+        for i, (grupo, classes) in enumerate(grupos):
+            if i:
+                self.layout.separator()
+            self.layout.label(text=grupo)
+            for classe in classes:
+                self.layout.operator(classe.bl_idname, icon=classe.icone)
 
-    nome = f"VIEW3D_MT_objetos_categoria_{numero}"
-    return type(nome, (bpy.types.Menu,), {"bl_idname": nome, "bl_label": categoria, "draw": draw})
-
-
-SUBMENUS = tuple(criar_submenu(i, *categoria) for i, categoria in enumerate(CATEGORIAS))
+    nome = f"VIEW3D_MT_objetos_comodo_{numero}"
+    return type(nome, (bpy.types.Menu,), {"bl_idname": nome, "bl_label": comodo, "draw": draw})
 
 
 class VIEW3D_MT_objetos_prontos(bpy.types.Menu):
@@ -36,15 +37,28 @@ class VIEW3D_PT_objetos_prontos(bpy.types.Panel):
     bl_category = "Objetos"
 
     def draw(self, context):
-        for categoria, classes in CATEGORIAS:
+        pass  # Cada cômodo é um subpainel.
+
+
+def criar_subpainel(numero, comodo, grupos):
+    def draw(self, context):
+        for grupo, classes in grupos:
             coluna = self.layout.column(align=True)
-            coluna.label(text=categoria)
+            coluna.label(text=grupo)
             for classe in classes:
                 coluna.operator(classe.bl_idname, icon=classe.icone)
 
+    nome = f"VIEW3D_PT_objetos_comodo_{numero}"
+    return type(nome, (bpy.types.Panel,), {
+        "bl_idname": nome, "bl_label": comodo, "bl_space_type": 'VIEW_3D', "bl_region_type": 'UI',
+        "bl_category": "Objetos", "bl_parent_id": VIEW3D_PT_objetos_prontos.bl_idname,
+        "bl_options": {'DEFAULT_CLOSED'}, "draw": draw})
 
+
+SUBMENUS = tuple(criar_submenu(i, *comodo) for i, comodo in enumerate(COMODOS))
+SUBPAINEIS = tuple(criar_subpainel(i, *comodo) for i, comodo in enumerate(COMODOS))
 REGISTRAR = (GeradorPreferences, *CLASSES, *SUBMENUS, VIEW3D_MT_objetos_prontos,
-             VIEW3D_PT_objetos_prontos)
+             VIEW3D_PT_objetos_prontos, *SUBPAINEIS)
 
 
 def menu_adicionar(self, context):
