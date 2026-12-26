@@ -10,14 +10,18 @@ Para incluir um objeto novo:
 
 from .abajur import MESH_OT_objetos_abajur
 from .airfryer import MESH_OT_objetos_airfryer
+from .almofadas import MESH_OT_objetos_almofadas
+from .aparador import MESH_OT_objetos_aparador
 from .armario_banheiro import MESH_OT_objetos_armario_banheiro
 from .beliche import MESH_OT_objetos_beliche
 from .berco import MESH_OT_objetos_berco
 from .cadeira import MESH_OT_objetos_cadeira
+from .cadeira_escritorio import MESH_OT_objetos_cadeira_escritorio
 from .cafe_capsulas import MESH_OT_objetos_cafe_capsulas
 from .cafe_expresso import MESH_OT_objetos_cafe_expresso
 from .cafeteira_eletrica import MESH_OT_objetos_cafeteira_eletrica
 from .cafeteira_italiana import MESH_OT_objetos_cafeteira_italiana
+from .caixas_som import MESH_OT_objetos_caixas_som
 from .cama import MESH_OT_objetos_cama
 from .caneca import MESH_OT_objetos_caneca
 from .chuveiro import MESH_OT_objetos_chuveiro
@@ -27,6 +31,7 @@ from .comoda import MESH_OT_objetos_comoda
 from .computador import MESH_OT_objetos_computador
 from .copo import MESH_OT_objetos_copo
 from .cortina import MESH_OT_objetos_cortina
+from .estante import MESH_OT_objetos_estante
 from .faca import MESH_OT_objetos_faca
 from .fogao import MESH_OT_objetos_fogao
 from .gabinete import MESH_OT_objetos_gabinete
@@ -34,16 +39,20 @@ from .garfo import MESH_OT_objetos_garfo
 from .garrafa import MESH_OT_objetos_garrafa
 from .geladeira import MESH_OT_objetos_geladeira
 from .guarda_roupa import MESH_OT_objetos_guarda_roupa
+from .impressora import MESH_OT_objetos_impressora
 from .janela import MESH_OT_objetos_janela
 from .jarra import MESH_OT_objetos_jarra
 from .jogo_americano import MESH_OT_objetos_jogo_redondo, MESH_OT_objetos_jogo_retangular
 from .lava_loucas import MESH_OT_objetos_lava_loucas
 from .lixeira import MESH_OT_objetos_lixeira
+from .luminaria_chao import MESH_OT_objetos_luminaria_chao
+from .luminaria_mesa import MESH_OT_objetos_luminaria_mesa
 from .maquina_lavar import MESH_OT_objetos_maquina_lavar
 from .mesa import MESH_OT_objetos_mesa
 from .mesa_cabeceira import MESH_OT_objetos_mesa_cabeceira
 from .mesa_computador import MESH_OT_objetos_mesa_computador
 from .mesa_redonda import MESH_OT_objetos_mesa_redonda
+from .mesas_sala import MESH_OT_objetos_mesa_centro, MESH_OT_objetos_mesa_lateral
 from .micro_ondas import MESH_OT_objetos_micro_ondas
 from .mouse import MESH_OT_objetos_mouse
 from .notebook import MESH_OT_objetos_notebook
@@ -52,6 +61,7 @@ from .pendente import MESH_OT_objetos_pendente
 from .penteadeira import MESH_OT_objetos_penteadeira
 from .piso import MESH_OT_objetos_piso
 from .plafon import MESH_OT_objetos_plafon
+from .poltrona import MESH_OT_objetos_poltrona
 from .porta import MESH_OT_objetos_porta
 from .prato import MESH_OT_objetos_prato
 from .quadros import MESH_OT_objetos_quadros
@@ -80,14 +90,20 @@ CATEGORIAS = (
       MESH_OT_objetos_quadros, MESH_OT_objetos_tapete)),
     ("Móveis",
      (MESH_OT_objetos_mesa, MESH_OT_objetos_mesa_redonda, MESH_OT_objetos_cadeira)),
-    ("Sala", (MESH_OT_objetos_sofa, MESH_OT_objetos_rack_tv, MESH_OT_objetos_tv)),
+    ("Sala",
+     (MESH_OT_objetos_sofa, MESH_OT_objetos_poltrona, MESH_OT_objetos_almofadas,
+      MESH_OT_objetos_mesa_centro, MESH_OT_objetos_mesa_lateral, MESH_OT_objetos_aparador,
+      MESH_OT_objetos_estante, MESH_OT_objetos_rack_tv, MESH_OT_objetos_tv,
+      MESH_OT_objetos_luminaria_chao)),
     ("Quarto",
      (MESH_OT_objetos_cama, MESH_OT_objetos_beliche, MESH_OT_objetos_berco,
       MESH_OT_objetos_guarda_roupa, MESH_OT_objetos_mesa_cabeceira, MESH_OT_objetos_comoda,
       MESH_OT_objetos_penteadeira, MESH_OT_objetos_abajur, MESH_OT_objetos_cortina)),
     ("Escritório",
-     (MESH_OT_objetos_mesa_computador, MESH_OT_objetos_computador, MESH_OT_objetos_notebook,
-      MESH_OT_objetos_teclado, MESH_OT_objetos_mouse)),
+     (MESH_OT_objetos_mesa_computador, MESH_OT_objetos_cadeira_escritorio,
+      MESH_OT_objetos_computador, MESH_OT_objetos_notebook, MESH_OT_objetos_teclado,
+      MESH_OT_objetos_mouse, MESH_OT_objetos_impressora, MESH_OT_objetos_caixas_som,
+      MESH_OT_objetos_luminaria_mesa)),
     ("Cozinha", (MESH_OT_objetos_gabinete,)),
     ("Eletrodomésticos",
      (MESH_OT_objetos_geladeira, MESH_OT_objetos_fogao, MESH_OT_objetos_coifa,

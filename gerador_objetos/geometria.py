@@ -298,3 +298,30 @@ def juntar(partes):
         faces += [tuple(i + inicio for i in face) for face in f]
         indices += material if isinstance(material, list) else [material] * len(f)
     return verts, faces, indices
+
+
+def travesseiro(largura, altura, grossura, divisoes=12):
+    """Almofada solta em pé, de frente para -Y, com costura fina na borda e bicos nos cantos.
+
+    Fica centrada em x e y, com a base em z = 0."""
+    n = divisoes
+    verts, numero = [], {}
+
+    def v(i, j, lado):
+        chave = (i, j, 0 if i in (0, n) or j in (0, n) else lado)
+        if chave not in numero:
+            u, w = (sin(pi / 2 * (2 * k / n - 1)) for k in (i, j))
+            cheio = ((1 - u ** 4) * (1 - w ** 4)) ** 0.5
+            x = largura / 2 * u * (1 - 0.07 * (1 - w * w) * u * u)
+            z = altura / 2 * w * (1 - 0.07 * (1 - u * u) * w * w)
+            numero[chave] = len(verts)
+            verts.append((x, lado * grossura / 2 * cheio if chave[2] else 0.0, z + altura / 2))
+        return numero[chave]
+
+    faces = []
+    for i in range(n):
+        for j in range(n):
+            quina = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
+            faces.append(tuple(v(a, b, -1) for a, b in quina))
+            faces.append(tuple(v(a, b, 1) for a, b in reversed(quina)))
+    return verts, faces
